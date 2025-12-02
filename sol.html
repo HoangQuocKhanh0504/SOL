@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhanhCoin Manager</title>
+<link rel="icon" href="SOL.png">
+<!-- Thêm Google Fonts cho font chữ đẹp hơn -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset và base styles */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    animation: bodyGradient 20s linear infinite;
+    color: rgb(201,209,217);
+}
+
+/* Header với gradient và glow effect */
+header {
+    padding: 50px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255,127,80,0.4);
+    position: relative;
+    background: linear-gradient(135deg, #ff7f50, #ffb347);
+    background-size: 400% 400%;
+    animation: headerGradient 15s ease infinite;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 50% 50%;
+    z-index:-1;
+}
+
+header img {
+    width: 100px; height: 100px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+header h1 {
+    margin:0;
+    font-size: 3.2em;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+header p {
+    margin-top: 15px;
+    font-size: 1.3em;
+    opacity:0.9;
+    font-weight:300;
+}
+
+/* Nav với icon và hover glow */
+nav {
+    display:flex;
+    justify-content:center;
+    background:#161b22;
+    box-shadow:0 4px 12px rgba(0,0,0,0.6);
+    padding:0;
+}
+
+nav button {
+    background:none;
+    border:none;
+    color: rgb(201,209,217);
+    padding:18px 30px;
+    cursor:pointer;
+    font-size:1.1em;
+    font-weight:600;
+    transition: all 0.3s ease;
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+nav button svg { width:20px; height:20px; fill:rgb(201,209,217); transition:fill 0.3s; }
+
+nav button.active, nav button:hover {
+    color:#ffb347;
+    background: rgba(255,179,71,0.1);
+    box-shadow:0 0 15px rgba(255,179,71,0.5);
+    animation: navColor 6s ease infinite;
+}
+
+nav button.active::after, nav button:hover::after {
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:60%;
+    height:3px;
+    background:#ffb347;
+    border-radius:2px;
+}
+
+/* Main container */
+main {
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+    display:grid;
+    gap:30px;
+}
+
+/* Tab content fade-in */
+.tabcontent { display:none; animation:fadeIn 0.5s ease-in-out; }
+.tabcontent.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+/* H2 */
+h2 { 
+    margin-bottom:30px;
+    text-align:center;
+    font-size:2.5em;
+    text-shadow:0 2px 10px rgba(255,179,71,0.3);
+    background: linear-gradient(90deg,#ffb347,#ff7f50,#ffb347,#ff7f50);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textGradient 8s ease infinite;
+}
+
+/* Card */
+.card {
+    background: linear-gradient(135deg, #21262d 0%, #161b22 100%);
+    background-size: 400% 400%;
+    animation: cardGradient 12s ease infinite;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+    padding:25px;
+    margin:20px 0;
+    transition: all 0.3s ease;
+    border:1px solid rgba(255,179,71,0.2);
+}
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:0 12px 35px rgba(255,179,71,0.3);
+    border-color:#ffb347;
+}
+
+.card img, .card video {
+    width:auto; height:auto; max-width:100%;
+    display:block;
+    margin:15px auto;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    object-fit:none;
+}
+
+.card h3 {
+    font-size:1.5em;
+    background: linear-gradient(90deg,#ff9966,#ffb347,#ff9966);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textGradient 6s ease infinite;
+    margin-bottom:15px;
+}
+
+/* Contact */
+a.contact {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-decoration:none;
+    margin:20px 0;
+    font-weight:600;
+    padding:15px;
+    border-radius:12px;
+    background: rgba(33,38,45,0.5);
+    transition: all 0.3s ease;
+    color:rgb(201,209,217);
+}
+a.contact svg { width:32px; height:32px; fill:rgb(201,209,217); transition: fill 0.3s; }
+a.contact:hover {
+    background: rgba(255,179,71,0.1);
+    box-shadow:0 0 20px rgba(255,179,71,0.4);
+    animation: textGradient 6s ease infinite;
+}
+a.contact:hover svg { fill:#ffb347; }
+
+/* Footer */
+footer {
+    text-align:center;
+    padding:30px;
+    background:#161b22;
+    color:#8b949e;
+    margin-top:50px;
+    border-top:1px solid #30363d;
+}
+
+/* Responsive */
+@media (max-width:768px) {
+    header h1{font-size:2.5em;}
+    nav{flex-direction:column;}
+    nav button{padding:15px;font-size:1em;}
+    main{padding:0 15px;}
+    .card{padding:20px;}
+    h2{font-size:2em;}
+}
+
+/* Keyframes gradient */
+@keyframes bodyGradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes headerGradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes cardGradient{
+    0%{background-position:0% 0%;}
+    50%{background-position:100% 100%;}
+    100%{background-position:0% 0%;}
+}
+@keyframes textGradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes navColor{
+    0%{color:#ffb347;}
+    50%{color:#ff9966;}
+    100%{color:#ffb347;}
+}
+.download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 200px;
+    margin: 20px auto;
+
+    background: linear-gradient(135deg, #00b4db, #0083b0);
+    border: none;
+    color: white;
+
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
+}
+
+.download-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+}
+
+.download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 150, 255, 0.55);
+}
+
+.download-btn:active {
+    transform: scale(0.97);
+}
+.fancy-link {
+    color: #ff7a18;
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(90deg, #ff7a18, #af002d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.fancy-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff7a18, #af002d);
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+}
+
+.fancy-link:hover::after {
+    width: 100%;
+}
+
+.fancy-link:hover {
+    transform: translateY(-2px);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <img src="SOL.png" alt="Logo">
+    <h1>KhanhCoin Manager</h1>
+    <p>Quản lý file đào coin nhanh chóng, trực quan, an toàn</p>
+</header>
+
+<!-- Thêm nút tab mới vào nav -->
+<nav>
+    <button class="tablink active" onclick="openTab('gioithieu', this)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Giới thiệu
+    </button>
+    <button class="tablink" onclick="openTab('huongdan', this)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        Hướng dẫn
+    </button>
+    <button class="tablink" onclick="openTab('lienhe', this)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Liên hệ
+    </button>
+    <button class="tablink" onclick="openTab('taixuong', this)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18l-7 7h4v6h6v-6h4l-7-7z"/></svg>
+        Tải xuống
+    </button>
+        <button class="tablink" onclick="openTab('dieukhoan', this)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2a5 5 0 015 5v1h1a3 3 0 013 3v8a3 3 0 01-3 3H7a3 3 0 01-3-3v-8a3 3 0 013-3h1V7a5 5 0 015-5zm-3 6h6V7a3 3 0 00-6 0v1z"/>
+        </svg>
+        Điều khoản
+    </button>
+
+</nav>
+
+<main>
+<!-- Tab 1: Giới thiệu -->
+<div id="gioithieu" class="tabcontent active">
+    <h2>Giới thiệu ứng dụng</h2>
+    <div class="card">
+        <p><strong>Giới thiệu ứng dụng <mark>Coin Manager</mark> </strong></p>
+
+        <p>Coin Manager là công cụ hỗ trợ quản lý – theo dõi – vận hành nhiều phiên đào coin cùng lúc một cách trực quan và tự động. 
+        Ứng dụng được thiết kế dành cho người cần kiểm soát hàng loạt máy đào nhưng vẫn muốn mọi thứ gọn gàng, ngăn nắp và hạn chế thao tác tay thủ công.</p>
+
+        <p>🔧 <strong>Tính năng nổi bật</strong></p>
+
+        <p>✔ <strong>Tự dò máy đào</strong><br>
+        Chỉ cần chọn thư mục gốc, ứng dụng tự động quét và phát hiện các máy được đánh số (1, 2, 3, …) có chứa file <em>coin.cmd</em>, sau đó hiển thị thành danh sách rõ ràng.</p>
+
+        <p>✔ <strong>Khởi chạy từng máy chỉ bằng một nút</strong><br>
+        Mỗi dòng hiển thị tên máy kèm nút Chạy. Khi nhấn, app tự mở cửa sổ CMD mới cho đúng máy tương ứng.</p>
+
+        <p>✔ <strong>Theo dõi trạng thái ĐANG ĐÀO theo thời gian thực</strong><br>
+        Coin Manager tự kiểm tra tiến trình đang chạy.<br>
+        • CMD còn hoạt động → hiển thị trạng thái "<em>coin đang đào</em>"<br>
+        • CMD tắt → trạng thái biến mất ngay lập tức.</p>
+
+        <p>✔ <strong>Tự động sắp xếp cửa sổ CMD siêu gọn</strong><br>
+        App gom toàn bộ các cửa sổ CMD đang chạy và chia layout dạng lưới tự động theo số lượng. 
+        Cửa sổ không chồng nhau, không lệch, không mất góc – tất cả được xếp gọn như thư viện thuật toán đóng gói.</p>
+
+        <p>✔ <strong>Ghi nhớ thư mục khởi động</strong><br>
+        Lần sau mở app lên là chạy luôn, không cần nhập lại (tuỳ chọn “Không hỏi lại”).</p>
+
+        <p>✔ <strong>Giao diện tối hiện đại</strong><br>
+        Sử dụng CustomTkinter với theme dark-blue sang trọng, dễ nhìn, dễ thao tác.</p>
+
+        <p>🎯 <strong>Coin Manager dành cho ai?</strong></p>
+
+        <ul>
+            <li>Chủ hệ thống nhiều máy đào, mỗi máy nằm trong một thư mục riêng.</li>
+            <li>Người cần bật/tắt và giám sát các tiến trình coin liên tục.</li>
+            <li>Người muốn giảm thao tác và giữ giao diện gọn sạch.</li>
+            <li>Người thích cảm giác “quản lý cả dàn máy chỉ với vài cú click”.</li>
+        </ul>
+<button class="download-btn" onclick="openTab('taixuong', this)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M5 20h14v-2H5v2zm7-18l-7 7h4v6h6v-6h4l-7-7z"/>
+    </svg>
+    Tải xuống
+</button>
+
+        <img src="1.png" alt="gt">
+    </div>
+</div>
+
+
+<!-- Tab 2: Hướng dẫn -->
+<div id="huongdan" class="tabcontent">
+    <h2>Hướng dẫn cài đặt (10 bước)</h2>
+
+    <!-- Các bước 1–9 -->
+    <div class="card">
+        <h3>Bước 1</h3>
+        <p>Vào <a href="https://coin-dnyf.onrender.com/" class="fancy-link" target="_blank">link</a> sau để tạo thư mục đào</p>
+        <img src="b1.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 2</h3>
+        <p>Nhập các thông tin vào,tên coin(Symbol) rồi bấm xuất zip | bạn có thể lấy Tên coin(Symbol) ở <a href="https://coinmarketcap.com/all/views/all/?utm_source" class="fancy-link" target="_blank">đây</a> nhé</p>
+        <img src="b2.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 3</h3>
+        <p>Tuy cập vào thư mục chứa file đã tải.</p>
+        <img src="b3.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 4</h3>
+        <p>Chuột phải vào file <mark>coin_pack.zip</mark> rồi bấm giải nén.</p>
+        <img src="b4.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 5</h3>
+        <p>Sau khi giải nén nó sẽ tạo ra 1 thư mục tên là <mark>coin_pack</mark> chuột phải vào nó và bấm <mark>rename</mark> để đổi tên thành số 1(bắt buộc phải đổi tên thành số 1).</p>
+        <img src="b5.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 6</h3>
+        <p>Mở thư mục <mark>coin_pack</mark> dã đổi thành 1 lên bằng cách bấm 2 lần vào nó và sẽ có 1 thư mục tên là <mark>coin</mark>.</p>
+        <img src="b6.png" class="step-img">
+    </div>
+
+    <div id="b7" class="card">
+        <h3>Bước 7</h3>
+        <p>Bấm vào mũi tên sang trái rồi bấm vào thanh địa chỉ ở trên rồi bấm ctrl+c để sau chép.</p>
+        <img src="b7.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 8</h3>
+        <p>Tải app <a onclick="openTab('taixuong', this)" class="fancy-link">ở đây</a></p>
+        <img src="b8.png" class="step-img">
+    </div>
+
+    <div class="card">
+        <h3>Bước 9</h3>
+        <p>Mở file cài đặt app lên.</p>
+        <img src="b9.png" class="step-img">
+    </div>
+
+    <!-- Bước 10 có ảnh luôn -->
+    <div class="card">
+        <h3>Bước 10</h3>
+        <p>Tích chọn ô tôi đồng ý và bấm tiếp.</p>
+        <img src="b10.png" class="step-img">
+    </div>
+<div class="card">
+    <h3>Bước 11</h3>
+    <p>Sau đó bấm tiếp liên tục rồi bấm cài đặt.</p>
+    <img src="b11.png" class="step-img">
+</div>
+
+<div class="card">
+    <h3>Bước 12</h3>
+    <p>chờ nó cài đặt vào máy.</p>
+    <img src="b12.png" class="step-img">
+</div>
+
+<div class="card">
+    <h3>Bước 13</h3>
+    <p>Sau khi cài đặt xong bấm hoàn thành để mở app.</p>
+    <img src="b13.png" class="step-img">
+</div>
+
+<div class="card">
+    <h3>Bước 14</h3>
+    <p>Khi app mở lên ta dán địa chỉ đã sao chép ở bước <mark>7</mark> rồi bấm <mark>tiếp tục</mark></p>
+    <img src="b14.png" class="step-img">
+</div>
+
+<div class="card">
+    <h3>Bước 15</h3>
+    <p>Sau khi bấm tiếp tục nó sẽ tự dò ra file đào coin máy 1 sẽ tương ứng với thư mục 1 đã đổi tên ở bước <mark>5</mark>(lưu ý phải để tên thư mục là số để app có thể dò được)</p>
+    <img src="b15.png" class="step-img">
+</div>
+
+<div class="card">
+    <h3>Bước 16</h3>
+    <p>Chú thích các nút trong danh sách máy đào Coin Manager:</p>
+    <ul>
+        <li><strong>Nút Chạy</strong>: để chạy file đào coin của máy đó.</li>
+        <li><strong>Label tên máy</strong>: hiển thị tên máy / thư mục máy.</li>
+        <li><strong>Label trạng thái</strong>: hiển thị “coin đang đào” khi tiến trình đang chạy.</li>
+        <li><strong>Nút Tự động xếp cửa sổ</strong>: xếp các cửa sổ CMD đang chạy gọn gàng, không chồng nhau.</li>
+        <li><strong>Nút Nhập lại địa chỉ</strong>: quay lại để nhập thư mục máy mới.</li>
+        <li><strong>Mọi thắc mắc xin liên hệ</strong>: <a onclick="openTab('lienhe', this)" class="fancy-link">Khánh</a></li>
+    </ul>
+    <img src="b16.png" class="step-img" alt="Bước 16">
+</div>
+
+
+
+    <!-- Video tổng kết -->
+    <!-- <div class="card">
+        <h3>Video tổng hợp hướng dẫn đầy đủ</h3>
+        <p>Dành cho ai chưa hiểu hoặc muốn xem toàn bộ quá trình.</p>
+        <video controls class="step-video">
+            <source src="videos/full_tutorial.mp4" type="video/mp4">
+        </video>
+    </div> -->
+
+</div>
+
+
+    <!-- Tab 3: Liên hệ -->
+    <div id="lienhe" class="tabcontent">
+        <h2>Liên hệ với chúng tôi</h2>
+        <a class="contact" href="https://fb.com/khanhpc548" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.595 0 0 .593 0 1.325v21.351C0 23.407.595 24 1.325 24H12.82V14.708h-3.41v-3.622h3.41V8.413c0-3.377 2.064-5.216 5.084-5.216 1.444 0 2.686.107 3.046.155v3.528h-2.088c-1.637 0-1.952.779-1.952 1.923v2.517h3.906l-.51 3.622h-3.396V24h6.656c.73 0 1.324-.593 1.324-1.324V1.325C24 .593 23.405 0 22.675 0z"/></svg>
+            fb.com/khanhpc548
+        </a>
+        <a class="contact" href="mailto:vyk103736@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 13.065L0 4.5V19.5c0 .828.672 1.5 1.5 1.5h21c.828 0 1.5-.672 1.5-1.5V4.5l-12 8.565zm0-1.13l12-8.565H0l12 8.565z"/></svg>
+            vyk103736@gmail.com
+        </a>
+    </div>
+<!-- Tab 4: Tải xuống -->
+<div id="taixuong" class="tabcontent">
+    <h2>Tải KhanhCoin</h2>
+    <div class="card" style="text-align:center; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+
+        <!-- Tải ngay với icon SOL.png -->
+        <button onclick="window.location.href='KhanhCoinSetup.exe'" style="padding: 15px 25px; font-size:1.2em; cursor:pointer; border-radius:12px; border:none; background:#ffb347; color:#0d1117; box-shadow:0 4px 15px rgba(255,179,71,0.4); display:flex; align-items:center; gap:10px;">
+            <img src="SOL.png" alt="SOL" style="width:24px; height:24px; object-fit:contain;">
+            Tải ngay
+        </button>
+
+        <!-- Drive với icon dr.png -->
+        <button onclick="window.open('https://drive.google.com/file/d/1S3fGkKDkjTkoE1ZqoojBShYMh8OaGGfS/view?usp=sharing','_blank')" style="padding: 15px 25px; font-size:1.2em; cursor:pointer; border-radius:12px; border:none; background:#000000; color:#fff; box-shadow:0 4px 15px rgba(74,144,226,0.4); display:flex; align-items:center; gap:10px;">
+            <img src="dr.png" alt="Drive" style="width:24px; height:24px; object-fit:contain;">
+            Drive
+        </button>
+
+        <!-- Gofile với icon gf.png -->
+        <button onclick="window.open('https://gofile.io/d/cL0J52','_blank')" style="padding: 15px 25px; font-size:1.2em; cursor:pointer; border-radius:12px; border:none; background:#34c759; color:#fff; box-shadow:0 4px 15px rgba(52,199,89,0.4); display:flex; align-items:center; gap:10px;">
+            <img src="gf.png" alt="Gofile" style="width:24px; height:24px; object-fit:contain;">
+            Gofile
+        </button>
+
+    </div>
+</div>
+<!-- Tab: Điều khoản -->
+<div id="dieukhoan" class="tabcontent">
+    <h2>Điều khoản sử dụng</h2>
+    <div class="card">
+        <p><strong>Điều khoản sử dụng Coin Manager:</strong></p>
+
+        <p>1. Ứng dụng chỉ có nhiệm vụ hỗ trợ quản lý và vận hành các tiến trình đào coin.  
+        Người dùng tự chịu trách nhiệm về mọi hoạt động và tệp lệnh được sử dụng trong từng máy đào.</p>
+
+        <p>2. Coin Manager không can thiệp vào nội dung file <em>coin.cmd</em> và không chịu trách nhiệm 
+        về kết quả đào, thu nhập hoặc rủi ro liên quan đến phần mềm đào của bên thứ ba.</p>
+
+        <p>3. <mark>Không được phân phối lại, chỉnh sửa hoặc thương mại hóa ứng dụng khi chưa có sự cho phép.</mark></p>
+
+        <p>4. Ứng dụng có quyền lưu lại đường dẫn thư mục để phục vụ trải nghiệm sử dụng, 
+        nhưng không thu thập hay gửi dữ liệu ra ngoài.</p>
+
+        <p>5. Khi tiếp tục sử dụng phần mềm, bạn đồng ý với toàn bộ điều khoản trên.</p>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    &copy; 2025 KhanhCoin. Mọi thứ để khánh lo.
+</footer>
+
+<script>
+function openTab(tabName, el) {
+    // Hide all tab contents
+    document.querySelectorAll('.tabcontent').forEach(tc => {
+        tc.classList.remove('active');
+    });
+    // Show the selected tab
+    document.getElementById(tabName).classList.add('active');
+
+    // Remove active class from all buttons
+    document.querySelectorAll('.tablink').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    // Add active class to clicked button
+    el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
